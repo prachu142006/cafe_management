@@ -1,0 +1,80 @@
+{% extends 'cafe/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card p-4">
+
+            <h3 class="mb-4">{{ title }}</h3>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Item Name
+                    </label>
+
+                    {{ form.item_name }}
+
+                    {{ form.item_name.errors }}
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Price
+                    </label>
+
+                    {{ form.price }}
+
+                    {{ form.price.errors }}
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Category
+                    </label>
+
+                    {{ form.category }}
+
+                    {{ form.category.errors }}
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Save Item
+
+                </button>
+
+
+                <a href="{% url 'item_list' %}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
